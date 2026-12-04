@@ -1,13 +1,16 @@
 # Vietnam Travel Atlas (`3–13 December 2026`) — AGY vs. Codex
 
-A personal, **100% offline-first, single-file interactive travel atlas** for a 10-day trip through Vietnam (3–13 December 2026: Hanoi → Pù Luông → Đồng Hới / Phong Nha → Saigon → Bến Tre → Hồ Tràm → Đồng Nai Wedding), built independently from structured prompt specifications by two autonomous coding agents:
+> **Recommended Entry Point (GitHub Pages & Offline):** Use the unified best-of-both atlas at **[`../index.html`](../index.html)** *(1.32 MiB — combines Codex's v4 dataset, 7 offline OSM street extracts, and tactical planners with AGY's opt-in online tiles, 7 OSM-verified pins, Dec 3 weather plausibility warning, and umlaut digraph search)*.
 
+A personal, **100% offline-first, single-file interactive travel atlas** for a 10-day trip through Vietnam (3–13 December 2026: Hanoi → Pù Luông → Đồng Hới / Phong Nha → Saigon → Bến Tre → Hồ Tràm → Đồng Nai Wedding), built independently from structured prompt specifications by two autonomous coding agents and unified into [`../index.html`](../index.html):
+
+- **[`../index.html`](../index.html)** — **Unified Release (AGY + Codex)** published at the repository root for GitHub Pages
 - **`Vietnam_agy.html`** — built by **AGY / Antigravity** from `final_master_prompt_for_agy_antigravity.md` + `Vietnam-Map-Prompt.md`
 - **`Vietnam_codex.html`** — built by **OpenAI Codex** from `Vietnam-Codex-Final.md`
 
-Both applications open directly from `file://` in airplane mode on mobile and desktop with zero servers, zero runtime CDN dependencies, and zero telemetry, delivering a complete German-language travel interface with full Vietnamese diacritics (`Asia/Ho_Chi_Minh`, UTC+07:00).
+All three applications open directly from `file://` in airplane mode on mobile and desktop with zero servers, zero startup CDN dependencies, and zero telemetry, delivering a complete German-language travel interface with full Vietnamese diacritics (`Asia/Ho_Chi_Minh`, UTC+07:00).
 
-> For an in-depth technical architecture breakdown, byte-level bundle analysis, data lineage, and full feature comparison, see **[DOCUMENTATION.md](DOCUMENTATION.md)**.
+> For an in-depth technical architecture breakdown, byte-level bundle analysis, data lineage, bug fixes, and full feature comparison, see **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 
 ---
 
@@ -15,16 +18,17 @@ Both applications open directly from `file://` in airplane mode on mobile and de
 
 No build step, server, or internet connection is required:
 
-1. Clone or download this repository.
-2. Open either file directly in any modern browser (macOS, Windows, Linux, iOS, Android):
-   - **[`Vietnam_agy.html`](Vietnam_agy.html)** *(614 KB — compact offline vector map + opt-in OSM / Carto Voyager / Esri Satellite online tiles + 8 OSM-verified pins + Dec 3 weather plausibility warning)*
-   - **[`Vietnam_codex.html`](Vietnam_codex.html)** *(1.33 MB — strict CSP zero-network guarantee + 7 embedded OSM street-level offline extracts + high-contrast basemap + 3-mode Phong Nha & Dec 13 return-flight reverse planners)*
+1. Clone or download this repository (or enable **GitHub Settings → Pages → `main` / `(root)`**).
+2. Open directly in any modern browser (macOS, Windows, Linux, iOS, Android):
+   - **[`../index.html`](../index.html)** *(1.32 MiB — **Unified Release**: 186 POIs, 7 OSM street extracts, opt-in OSM/Voyager/Esri tiles, 7 verified pins, Dec 3 weather plausibility modal, 3-mode Phong Nha & Dec 13 return planners)*
+   - **[`Vietnam_agy.html`](Vietnam_agy.html)** *(614 KiB — AGY standalone build)*
+   - **[`Vietnam_codex.html`](Vietnam_codex.html)** *(1.30 MiB — Codex standalone build)*
 
-*(Optional)* To preview over local HTTP:
+*(Optional)* To preview over local HTTP from the repository root:
 
 ```bash
 python3 -m http.server 8000
-# Then open http://localhost:8000/Vietnam_agy.html or http://localhost:8000/Vietnam_codex.html
+# Open http://localhost:8000/ (unified), http://localhost:8000/vietnam_guide/Vietnam_agy.html, or .../Vietnam_codex.html
 ```
 
 ---
@@ -33,10 +37,11 @@ python3 -m http.server 8000
 
 | File | Role | Size | Lines | Summary |
 |---|---|---:|---:|---|
-| [`Vietnam_agy.html`](Vietnam_agy.html) | **AGY Deliverable** | 628.5 KB | 7,180 | Self-contained offline-first atlas with two-tier map engine (offline Natural Earth/OSM vector + opt-in online tiles), 160 POIs, 8 verified pins, zero `innerHTML`. |
-| [`Vietnam_codex.html`](Vietnam_codex.html) | **Codex Deliverable** | 1,366.6 KB | 2,678 | Self-contained strict-CSP (`connect-src 'none'`) atlas with 925 KB embedded vector geography (7 OSM street extracts), 184 POIs, 41 legs, reverse return-flight planner. |
+| [`../index.html`](../index.html) | **Unified Release (Pages Root)** | 1,380.7 KB | 2,024 | Best-of-both single-file atlas: 186 POIs, 41 legs, 324 sources, 7 offline OSM street extracts + opt-in online tiles, 7 verified pins, weather plausibility check, digraph search. |
+| [`Vietnam_agy.html`](Vietnam_agy.html) | **AGY Deliverable** | 628.7 KB | 7,184 | Self-contained offline-first atlas with two-tier map engine (offline Natural Earth/OSM vector + opt-in online tiles), 160 POIs, 8 verified pins, zero `innerHTML`. |
+| [`Vietnam_codex.html`](Vietnam_codex.html) | **Codex Deliverable** | 1,367.4 KB | 2,682 | Self-contained strict-CSP (`connect-src 'none'`) atlas with 925 KB embedded vector geography (7 OSM street extracts), 184 POIs, 41 legs, reverse return-flight planner. |
 | [`Vietnam-Map-Prompt.md`](Vietnam-Map-Prompt.md) | **Base Spec (v3)** | 264.5 KB | 845 | Shared foundational v3 build brief + untouched 128-record core JSON payload (`VIETNAM_DATA`, 40 legs, 266 sources). |
-| [`final_master_prompt_for_agy_antigravity.md`](final_master_prompt_for_agy_antigravity.md) | **AGY Prompt (v4)** | 53.9 KB | 307 | Merged v4 Gemini + ChatGPT spec for AGY; adds `VIETNAM_SUPPLEMENTS` (32 POIs, 3 overrides, 6-section practical guide) on top of `Vietnam-Map-Prompt.md`. |
+| [`final_master_prompt_for_agy_antigravity.md`](final_master_prompt_for_agy_antigravity.md) | **AGY Prompt (v4)** | 53.9 KB | 306 | Merged v4 Gemini + ChatGPT spec for AGY; adds `VIETNAM_SUPPLEMENTS` (32 POIs, 3 overrides, 6-section practical guide) on top of `Vietnam-Map-Prompt.md`. |
 | [`Vietnam-Codex-Final.md`](Vietnam-Codex-Final.md) | **Codex Prompt (v4)** | 345.3 KB | 1,045 | Standalone v4 spec for Codex; expands core JSON to 184 POIs, 41 legs, 4 zoom levels, `variantenlogik`, `kombinationsregeln`, `unterwegs`, and 324 sources. |
 | [`DOCUMENTATION.md`](DOCUMENTATION.md) | **Technical Docs** | — | — | Comprehensive architectural, data-model, UX, security, and comparison reference for the entire project. |
 

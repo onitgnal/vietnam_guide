@@ -3460,7 +3460,11 @@ class AtlasMap {
   function safeUrl(url) {
     if (!url || typeof url !== 'string') return null;
     const trimmed = url.trim();
-    if (/^(https?:|tel:)/i.test(trimmed)) return trimmed;
+    if (/^tel:\+[0-9]{7,16}$/.test(trimmed)) return trimmed;
+    try {
+      const parsed = new URL(trimmed);
+      if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && !parsed.username && !parsed.password) return trimmed;
+    } catch (e) {}
     return null;
   }
 
@@ -3880,7 +3884,7 @@ class AtlasMap {
     if (next.route === 'kueste' && next.swaps[2] !== 'hue') next.swaps[2] = 'kueste_stadt';
 
     if (Array.isArray(obj.favorites)) {
-      next.favorites = obj.favorites.filter(id => typeof id === 'string' && PLACES_BY_ID[id]);
+      next.favorites = [...new Set(obj.favorites.filter(id => typeof id === 'string' && Object.hasOwn(PLACES_BY_ID, id)))];
     }
     if (obj.checkedItems && typeof obj.checkedItems === 'object') {
       for (const [k, v] of Object.entries(obj.checkedItems)) {
