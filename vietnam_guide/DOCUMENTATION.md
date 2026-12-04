@@ -1,6 +1,6 @@
 # Project Documentation — Vietnam Travel Atlas (`3–13 December 2026`)
 
-This document provides the complete technical, architectural, editorial, and comparative documentation for the **Vietnam Travel Atlas** project, covering all three prompt specifications (`Vietnam-Map-Prompt.md`, `final_master_prompt_for_agy_antigravity.md`, `Vietnam-Codex-Final.md`) and both generated single-file HTML applications (`Vietnam_agy.html` by **AGY / Antigravity** and `Vietnam_codex.html` by **OpenAI Codex**).
+This document provides the complete technical, architectural, editorial, and comparative documentation for the **Vietnam Travel Atlas** project, covering all three prompt specifications (`Vietnam-Map-Prompt.md`, `final_master_prompt_for_agy_antigravity.md`, `Vietnam-Codex-Final.md`), both generated single-file HTML applications (`Vietnam_agy.html` by **AGY / Antigravity** and `Vietnam_codex.html` by **OpenAI Codex**), and the **unified GitHub Pages release** ([`../index.html`](../index.html)).
 
 ---
 
@@ -12,7 +12,7 @@ This document provides the complete technical, architectural, editorial, and com
 4. [Travel Domain Specification & Rules](#4-travel-domain-specification--rules)
 5. [Architecture Deep Dive: `Vietnam_agy.html` (AGY / Antigravity)](#5-architecture-deep-dive-vietnam_agyhtml-agy--antigravity)
 6. [Architecture Deep Dive: `Vietnam_codex.html` (OpenAI Codex)](#6-architecture-deep-dive-vietnam_codexhtml-openai-codex)
-7. [Comprehensive Technical & Editorial Comparison](#7-comprehensive-technical--editorial-comparison)
+7. [Comprehensive Technical & Editorial Comparison & Unified Release](#7-comprehensive-technical--editorial-comparison)
 8. [Data Verification, Extraction & Local Testing](#8-data-verification-extraction--local-testing)
 9. [Privacy, Security & Attribution Guardrails](#9-privacy-security--attribution-guardrails)
 
@@ -22,12 +22,12 @@ This document provides the complete technical, architectural, editorial, and com
 
 The project serves two simultaneous goals:
 
-1. **Practical Travel Companion:** Deliver a single, self-contained, German-language UTF-8 HTML travel atlas for a first-time traveller to Asia visiting Vietnam from **3–13 December 2026** (culminating in a friend's family wedding in Đồng Nai). It must open instantaneously from `file://` in airplane mode on both smartphones (`360×800`, `390×844`) and desktops (`1440×900`).
+1. **Practical Travel Companion:** Deliver a single, self-contained, German-language UTF-8 HTML travel atlas for a first-time traveller to Asia visiting Vietnam from **3–13 December 2026** (culminating in a friend's family wedding in Đồng Nai). It must open instantaneously from `file://` in airplane mode on both smartphones (`360×800`, `390×844`) and desktops (`1440×900`) and publish cleanly on GitHub Pages via [`../index.html`](../index.html).
 2. **Autonomous Coding Agent Benchmark:** Compare how two different autonomous coding harnesses—**AGY / Antigravity** and **OpenAI Codex**—interpret, engineer, verify, and polish a demanding cartographic, stateful, offline-first web application from deeply structured Markdown build briefs with mandatory independent sub-agent review gates (target: all 7 rubric dimensions `≥ 9/10`, weighted mean `≥ 9.0/10`, zero blockers/major defects).
 
 ### Core UX Pillars
 
-- **The Red Line (*Der rote Faden*):** The map is the primary workspace. A continuous crimson route line (`#C63232` in AGY, `#DC2626` in Codex) with light contrasting casing ties together numbered stops (`0` through `6`), day timelines, transport legs, and route switches.
+- **The Red Line (*Der rote Faden*):** The map is the primary workspace. A continuous crimson route line (`#C63232` in AGY, `#DC2626` in Codex and unified `index.html`) with light contrasting casing ties together numbered stops (`0` through `6`), day timelines, transport legs, and route switches.
 - **Three Practical Questions:** Every screen prioritizes *„Wo bin ich?“* (Where am I?), *„Was lohnt sich hier?“* (What is worth doing here?), and *„Wie komme ich pünktlich weiter?“* (How do I get to the next stop on time?).
 - **Epistemic & Status Honesty:** Every entry explicitly distinguishes **Bestätigt** (confirmed), **Geplant** (planned), **Alternative**, **Prüfen** (needs live verification), **Ergänzung** (supplement), and **Historisch / Archiv** (superseded). A published timetable or tariff is never represented as a confirmed ticket or live availability.
 - **Local Timezone Fidelity:** All dates and 24-hour times strictly adhere to Vietnam local time (**`Asia/Ho_Chi_Minh`, UTC+07:00**) so a traveller's European device clock never shifts a night train or flight date backward.
@@ -38,11 +38,12 @@ The project serves two simultaneous goals:
 
 | File | Bytes | Lines | File SHA-256 (first 16 hex) | Embedded JSON Tag & SHA-256 |
 |---|---:|---:|---|---|
+| [`../index.html`](../index.html) | 1,380,651 | 2,024 | `cab073e7cccc1e70` | Unified `#trip-data` (186 POIs) + `#map-data` (7 verified pins) |
 | [`Vietnam-Map-Prompt.md`](Vietnam-Map-Prompt.md) | 264,546 | 845 | `aecd7ebb32e1be60` | `VIETNAM_DATA`: `53e0410336a63af0...` |
-| [`final_master_prompt_for_agy_antigravity.md`](final_master_prompt_for_agy_antigravity.md) | 53,895 | 307 | `b2213d15a41a769a` | `VIETNAM_SUPPLEMENTS`: `9c896055f0529b40...` |
+| [`final_master_prompt_for_agy_antigravity.md`](final_master_prompt_for_agy_antigravity.md) | 53,895 | 306 | `b2213d15a41a769a` | `VIETNAM_SUPPLEMENTS`: `9c896055f0529b40...` |
 | [`Vietnam-Codex-Final.md`](Vietnam-Codex-Final.md) | 345,273 | 1,045 | `88f44ea06ca00bf7` | `VIETNAM_DATA`: `d2e89805d33cf1c3...` |
-| [`Vietnam_agy.html`](Vietnam_agy.html) | 628,500 | 7,180 | `4841c23d8932fd05` | Inlined in `window.__ATLAS_DATA__` |
-| [`Vietnam_codex.html`](Vietnam_codex.html) | 1,366,579 | 2,678 | `25e739c92f817d31` | Inlined in `#trip-data` + `#map-data` |
+| [`Vietnam_agy.html`](Vietnam_agy.html) | 628,729 | 7,184 | `680b918ce09a770b` | Inlined in `window.__ATLAS_DATA__` |
+| [`Vietnam_codex.html`](Vietnam_codex.html) | 1,367,404 | 2,682 | `49f9920b7d34678d` | Inlined in `#trip-data` + `#map-data` |
 
 ---
 
@@ -132,14 +133,14 @@ The project serves two simultaneous goals:
 
 ## 5. Architecture Deep Dive: `Vietnam_agy.html` (AGY / Antigravity)
 
-### 5.1 Bundle Anatomy (`628,500 bytes`, `7,180 lines`)
+### 5.1 Bundle Anatomy (`628,729 bytes`, `7,184 lines`)
 
 | Component | Size | Details |
 |---|---:|---|
 | HTML Body Shell | 11.5 KB | Semantic header, sidebar/sheet, `<main>` map stage, bottom day stepper, 3 native `<dialog closedby="any">` modals, polite live region |
 | Inline CSS | 38.2 KB | Design tokens (`:root`), warm parchment palette (`#FAF7F2`, `#C63232`), responsive grid + mobile bottom-sheet styles, 6 `@media` breakpoints |
-| `window.__ATLAS_DATA__` | 327.0 KB | `core` (232.0 KB) + `sup` (26.3 KB) + `geo` (87.9 KB) + `verified` (1.5 KB) |
-| Application & Map JS | 243.0 KB | `AtlasMap` class (L64–1492) + full state machine, search, filter, calculator, and DOM builder engine (L1493–5256) |
+| `window.__ATLAS_DATA__` | 327.0 KB | `core` (232.0 KB) + `sup` (26.3 KB) + `geo` (87.9 KB) + `verified` (1.5 KB), inlined at file line `1924` |
+| Application & Map JS | 243.2 KB | `AtlasMap` engine (file `L1925–3414`) + full state machine, search, filter, calculator, and DOM builder engine (file `L3420–7181`) |
 
 ### 5.2 Two-Tier Map Engine (`AtlasMap`)
 
@@ -253,13 +254,27 @@ Combined with 76 original core points and 28 approximate supplement coordinates,
    - **AGY** implements the Sunday departure slider, train picker, Phong Nha boat party calculator, and personal notes for return airport/terminal/flight.
    - **Codex** extends tactical planning with the **3-way Phong Nha activity toggle** (dynamically swapping route legs & removing boat fees when selecting Paradise Cave or Bồng Lai) and a **full mathematical reverse return-flight calculator** for Dec 13.
 
+### 7.3 Unified GitHub Pages Release ([`../index.html`](../index.html)) & Applied Fixes
+
+To publish a single authoritative build via GitHub Pages (`main` / `(root)` + [`.nojekyll`](../.nojekyll)) without sacrificing any capability from either agent build, [`../index.html`](../index.html) merges the best of both tracks and resolves all defects uncovered during code and headless-browser auditing:
+
+- **Merged Architecture:** Built on Codex's compact v4 engine, 925 KB embedded offline OSM street extracts, 3-mode Phong Nha planner, and Dec 13 reverse return-flight calculator, upgraded with AGY's opt-in Tier 2 online raster tile switcher (OpenStreetMap, Carto Voyager, Esri Satellite with single-tile connectivity probe and silent offline fallback) under a strict `<meta>` CSP (`default-src 'none'; connect-src 'none'`; `img-src` locked to `data:`, `blob:`, and the 3 tile hosts).
+- **Merged Dataset & OSM Ground Truth:** Retains all 184 Codex v4 POIs (including `weg_41` Huế transfer, `kartierungspruefung` quarantine, archived `arcan`/`observatory`, and `golden` dual-hotel OSM warning at 33 Hàng Quạt), merges the 2 unique AGY supplemental entries (`suoi_raft`, `nem_chua` → **186 POIs**, **63 order tips**), adds AGY's 6 non-conflicting OSM-verified pins (`mamay`, `puppet`, `huongmai`, `baoninh`, `dhmarket`, `benmarket` → **7 verified pins**), and adds the Michelin-star notice (`tamvi`, `anan`) + Tourist-Traps comparison card.
+- **UX & Bug Fixes Applied (Unified + Standalone Builds):**
+  1. **Search/Guide First-Tap Click Bug (Fixed in `../index.html` & `Vietnam_codex.html`):** Previously, blurring `#search-input` or `#guide-input` fired a `change` event that rebuilt `#search-results` / `#guide-results` between `mousedown` and `mouseup`, silently dropping clicks on search results. Live re-rendering now runs strictly on `input` (`!finished`).
+  2. **Invalid 7-Digit Canvas Hex Color (Fixed in `../index.html` & `Vietnam_codex.html`):** Fixed `#c1cbbbb` → `#c1cbb8` in `paintLocal.building`.
+  3. **German Umlaut Digraph Search Folding (Added to `../index.html` & `Vietnam_codex.html`):** Queries like `Kueste` and `Hoehle` now fold `ae/oe/ue` → `a/o/u` alongside Vietnamese diacritics and `đ/ß`.
+  4. **Dec 3 Weather Plausibility Check (Added to `../index.html` & `Vietnam_codex.html`):** Dedicated `Wetter` modal in `../index.html` and prominent plausibility banner in `weatherCards()` with live Windy & NCHMF links.
+  5. **Hardened URL Validation & Favorite Deduplication (Fixed in `Vietnam_agy.html`):** Upgraded `safeUrl()` to use `new URL()` with credential rejection and strict `tel:\+[0-9]{7,16}` validation; deduplicated imported `favorites` via `Set`.
+  6. **Archival Prompt Filename Note:** The historical prompt `final_master_prompt_for_agy_antigravity.md` refers to itself internally as `Vietnam-Final-Prompt-AGY.md`; use its committed filename below when extracting `VIETNAM_SUPPLEMENTS`.
+
 ---
 
 ## 8. Data Verification, Extraction & Local Testing
 
 ### 8.1 Programmatically Inspecting the Prompt JSON Payloads
 
-Run the following Python 3 script from the repository root to extract and verify the SHA-256 checksums and record counts of all three Markdown prompt files:
+Run the following Python 3 script **from the repository root** to extract and verify the SHA-256 checksums and record counts of all three Markdown prompt files:
 
 ```python
 from pathlib import Path
@@ -274,9 +289,9 @@ def extract_json(md_path: str, tag: str) -> tuple[dict, str]:
     raw = "\n".join(lines[1:-1])
     return json.loads(raw), hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
-core_v3, h_v3 = extract_json("Vietnam-Map-Prompt.md", "VIETNAM_DATA")
-sup_agy, h_sup = extract_json("final_master_prompt_for_agy_antigravity.md", "VIETNAM_SUPPLEMENTS")
-data_cdx, h_cdx = extract_json("Vietnam-Codex-Final.md", "VIETNAM_DATA")
+core_v3, h_v3 = extract_json("vietnam_guide/Vietnam-Map-Prompt.md", "VIETNAM_DATA")
+sup_agy, h_sup = extract_json("vietnam_guide/final_master_prompt_for_agy_antigravity.md", "VIETNAM_SUPPLEMENTS")
+data_cdx, h_cdx = extract_json("vietnam_guide/Vietnam-Codex-Final.md", "VIETNAM_DATA")
 
 assert h_v3 == "53e0410336a63af05d7f180ecae6d19d848171ef497574ac88244a5eb7ee53f1"
 assert len(core_v3["orte"]) == 128 and len(core_v3["wege"]) == 40
